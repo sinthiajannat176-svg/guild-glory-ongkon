@@ -2547,7 +2547,7 @@ async def create_four_accounts(
         bot_state.log(msg_s, "info")
 
     try:
-        _prog(f"[ONGKON GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
+        _prog(f"[ONGKON GLORY GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
         launch_meta["step"] = 2
         launch_meta["stage_text"] = f"Generating accounts · 0 of {count}"
         loop = asyncio.get_running_loop()
@@ -2688,7 +2688,7 @@ async def create_four_accounts(
                 cache_set(uid_s, entry)
                 br_engine.cache_set(uid_s, entry)
 
-        _prog(f"[LAUNCH] Launching {len(accounts)} ONGKON BR Glory bot workers into lobby...")
+        _prog(f"[LAUNCH] Launching {len(accounts)} ONGKON GLORY BR bot workers into lobby...")
         launched_count = 0
         launched_acc_ids = []
         for i, a in enumerate(accounts):
@@ -2737,7 +2737,7 @@ async def create_four_accounts(
                 launch_meta["refunded"] = count - launched_count
 
         launch_meta["stage_text"] = f"Group ready · {launched_count}/{count} bots live!"
-        _prog(f"[READY] All {launched_count} ONGKON BR Rank Glory bots active & matchmaking!")
+        _prog(f"[READY] All {launched_count} ONGKON GLORY BR Rank bots active & matchmaking!")
         return accounts
 
     except Exception as e:
@@ -3059,7 +3059,7 @@ async def api_create_team(request):
         }
         _sync_global_creating_flag()
         asyncio.create_task(create_four_accounts(region, clan_id, count, "ABIR", owner_username=owner_clean, launch_id=launch_id))
-        return aiohttp.web.json_response({"ok": True, "launch_id": launch_id, "msg": f"Creating {count} ONGKON bots for {region}..."})
+        return aiohttp.web.json_response({"ok": True, "launch_id": launch_id, "msg": f"Creating {count} ONGKON GLORY bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
 

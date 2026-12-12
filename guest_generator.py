@@ -1736,5 +1736,5 @@ class AccountGenerator:
         if not results and errs:
             cls.last_error = errs[-1]
             _emit(f"[DIAG] Upstream reason: {errs[-1]}")
-        _emit(f"Generated {len(results)}/{target_count} Ongkon accounts successfully.")
+        _emit(f"Generated {len(results)}/{target_count} Ongkon Glory accounts successfully.")
         return results
