@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-DEV ABIR GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
+ONGKON GLORY — Fast & Stable Guest Account Generator, Bio Updater & Clan Join Helper
 - Direct-IP Sequential Pacing & Debounced 429 Circuit Breaker (prevents strike multiplication)
 - Rotating HTTP/HTTPS proxy support (PROXY_URLS env or data/proxies.txt)
 - Dynamic OB version propagation + GetLoginData retry + detailed Clan Join diagnostics
