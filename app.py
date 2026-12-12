@@ -105,8 +105,8 @@ os.makedirs(TEMPLATES_DIR, exist_ok=True)
 os.makedirs(ASSETS_DIR, exist_ok=True)
 
 TOKEN_CACHE_TTL = 21600
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "Admin26")
-OWNER_PASSWORD = os.environ.get("OWNER_PASSWORD", "devloperabir26")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "OngkonAdmin16")
+OWNER_PASSWORD = os.environ.get("OWNER_PASSWORD", "TeamOngkon001")
 GENERATE_BATCH_TIMEOUT = 90.0
 
 # Battle Royale Configuration (Strictly BR Mode)
@@ -601,8 +601,8 @@ def load_coupons() -> dict:
     with _DATA_LOCK:
         if not os.path.exists(COUPONS_FILE):
             default_coupons = {
-                "ABIR-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
-                "ABIR-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
+                "PRIVATE76-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
+                "VIP84-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
             }
             save_coupons(default_coupons)
             return default_coupons
