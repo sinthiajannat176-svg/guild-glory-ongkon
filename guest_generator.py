@@ -101,9 +101,9 @@ class Config:
         "SAC": "es", "LK": "en", "VN": "vi", "BR": "pt", "NA": "en"
     }
 
-    BRAND = "Developer Abir"
-    PASSWORD_PREFIX = "ABIR"
-    NICK_PREFIX = "ᴀʙɪʀ"
+    BRAND = "Developer Ongkon"
+    PASSWORD_PREFIX = "ONGKON"
+    NICK_PREFIX = "ᴏɴɢᴋᴏɴ"
 
 
 REGIONAL_IPS = {
