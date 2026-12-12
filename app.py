@@ -400,7 +400,7 @@ br_engine.set_bot_state(bot_state)
 
 # ==================== OWNER SETTINGS & GLORY PERSISTENCE ====================
 def load_settings() -> dict:
-    default = {"signup_credits": 20}
+    default = {"signup_credits": 0}
     with _DATA_LOCK:
         if not os.path.exists(SETTINGS_FILE):
             return dict(default)
@@ -427,7 +427,7 @@ def save_settings(settings: dict) -> None:
 
 def get_signup_credits() -> int:
     try:
-        val = int(load_settings().get("signup_credits", 20))
+        val = int(load_settings().get("signup_credits", 0))
         return max(0, val)
     except Exception:
         return 20
