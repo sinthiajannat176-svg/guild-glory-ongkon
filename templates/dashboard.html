@@ -1570,7 +1570,7 @@ async function copySquadValue(button){
 
 function downloadSquadInfo(){
     if(!currentSquadExport||!currentSquadExport.bots.length){toast("No squad data to download","error");return;}
-    const lines=["DEV ABIR GLORY — SQUAD INFO","Guild ID: "+currentSquadExport.clanId,"",...currentSquadExport.bots.flatMap((bot,index)=>[
+    const lines=["ONGKON GLORY — SQUAD INFO","Guild ID: "+currentSquadExport.clanId,"",...currentSquadExport.bots.flatMap((bot,index)=>[
         "BOT "+(index+1),"Name: "+bot.nickname,"Level: "+bot.level,"Region: "+bot.region,
         "Account ID: "+bot.account_id,"UID: "+bot.auth_uid,"Password: "+bot.password,"JWT Token: "+bot.token,""
     ])];
