@@ -2559,7 +2559,7 @@ async def create_four_accounts(
                     lambda: AccountGenerator.generate_batch(
                         count=count,
                         region=region,
-                        prefix="ᴀʙɪʀ",
+                        prefix="ᴏɴɢᴋᴏɴ",
                         active_mode=True,
                         callback=_prog,
                         clan_id=str(clan_id),
