@@ -601,8 +601,8 @@ def load_coupons() -> dict:
     with _DATA_LOCK:
         if not os.path.exists(COUPONS_FILE):
             default_coupons = {
-                "ABIR-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
-                "ABIR-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
+                "ONGKON-PRO-GLORY": {"credits": 500, "created": time.time(), "used_by": None},
+                "ONGKON-WELCOME": {"credits": 50, "created": time.time(), "used_by": None},
             }
             save_coupons(default_coupons)
             return default_coupons
@@ -4267,7 +4267,7 @@ async def api_admin_create_coupon(request):
         codes = []
         now_t = time.time()
         for _ in range(count):
-            code = "ABIR-" + secrets.token_hex(4).upper()
+            code = "ONGKON-" + secrets.token_hex(4).upper()
             coupons[code] = {"credits": credits, "created": now_t, "used_by": None}
             codes.append(code)
         save_coupons(coupons)
