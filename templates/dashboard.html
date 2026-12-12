@@ -461,7 +461,7 @@ img[src*="logo.png"], img[src*="guild-emblem"]{display:block!important;width:100
 
 <div class="topbar">
     <div class="tb-left">
-        <div class="tb-logo"><img src="/assets/logo.png" alt="DEV ABIR GLORY"></div>
+        <div class="tb-logo"><img src="/assets/logo.png" alt="ONGKON GLORY"></div>
         <div class="tb-brand">𝗗𝗘𝗩 𝗔𝗕𝗜𝗥<span> 𝗚𝗟𝗢𝗥𝗬</span></div>
         <div class="tb-pill pro-badge" aria-label="PRO badge"><i class="fa-solid fa-crown pro-mark" aria-hidden="true"></i><span>PRO</span></div>
     </div>
@@ -1095,7 +1095,7 @@ function renderClanBundleParts(cid, clanTeams, accs, logs, statsData){
     const clanName = cInfo.clan_name || first.clan_name || ("Guild " + cid);
     const region = String(cInfo.region || first.region || "BD").toUpperCase();
     const lv = Number(cInfo.level || 1);
-    const slogan = cInfo.slogan || "DEV ABIR Automated Glory Squad";
+    const slogan = cInfo.slogan || "ONGKON Automated Glory Squad";
     const membersNum = Number(cInfo.member_count || 0), capacity = Number(cInfo.capacity || 55);
     const captainUid = cInfo.captain_uid ? String(cInfo.captain_uid) : "—";
     const clanTotalGlory = Number(cInfo.total_glory || 0), clanWeeklyGlory = Number(cInfo.weekly_glory || 0), weeklyGained = Number(cInfo.weekly_gained || 0);
@@ -1137,7 +1137,7 @@ function renderClanBundleParts(cid, clanTeams, accs, logs, statsData){
         <div class="clan-hero">
             <div class="ch-pill"><i class="fa-solid fa-star"></i>${activeMatchesSum > 0 ? `${activeMatchesSum} LIVE MATCHES` : `${clanTeams.length} SQUAD${clanTeams.length > 1 ? "S" : ""}`}</div>
             <div class="ch-top"><div class="ch-left">
-                <div class="ch-avatar"><img src="/assets/logo.png" alt="DEV ABIR GLORY"><span class="lv">LV.${lv}</span></div>
+                <div class="ch-avatar"><img src="/assets/logo.png" alt="ONGKON GLORY"><span class="lv">LV.${lv}</span></div>
                 <div style="min-width:0">
                     <div class="ch-title">${esc(clanName)}</div>
                     ${slogan ? `<div class="ch-slogan">"${esc(slogan)}"</div>` : ""}
@@ -1570,14 +1570,14 @@ async function copySquadValue(button){
 
 function downloadSquadInfo(){
     if(!currentSquadExport||!currentSquadExport.bots.length){toast("No squad data to download","error");return;}
-    const lines=["DEV ABIR GLORY — SQUAD INFO","Guild ID: "+currentSquadExport.clanId,"",...currentSquadExport.bots.flatMap((bot,index)=>[
+    const lines=["ONGKON GLORY — SQUAD INFO","Guild ID: "+currentSquadExport.clanId,"",...currentSquadExport.bots.flatMap((bot,index)=>[
         "BOT "+(index+1),"Name: "+bot.nickname,"Level: "+bot.level,"Region: "+bot.region,
         "Account ID: "+bot.account_id,"UID: "+bot.auth_uid,"Password: "+bot.password,"JWT Token: "+bot.token,""
     ])];
     const blob=new Blob([String.fromCharCode(65279)+lines.join(String.fromCharCode(13,10))],{type:"text/plain;charset=utf-8"});
     const url=URL.createObjectURL(blob),link=document.createElement("a");
     const safeId=currentSquadExport.clanId.replace(/[^a-z0-9_-]/gi,"_");
-    link.href=url;link.download="DEV-ABIR-GLORY-Squad-"+(safeId||"info")+".txt";link.style.display="none";
+    link.href=url;link.download="ONGKON-GLORY-Squad-"+(safeId||"info")+".txt";link.style.display="none";
     document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
     toast("Squad info file downloaded","success");
 }

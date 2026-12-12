@@ -2547,7 +2547,7 @@ async def create_four_accounts(
         bot_state.log(msg_s, "info")
 
     try:
-        _prog(f"[DEV ABIR GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
+        _prog(f"[ONGKON GENERATOR] Initializing Active Guest Generation ({count} bots, Region: {region})...")
         launch_meta["step"] = 2
         launch_meta["stage_text"] = f"Generating accounts · 0 of {count}"
         loop = asyncio.get_running_loop()
@@ -2688,7 +2688,7 @@ async def create_four_accounts(
                 cache_set(uid_s, entry)
                 br_engine.cache_set(uid_s, entry)
 
-        _prog(f"[LAUNCH] Launching {len(accounts)} DEV ABIR BR Glory bot workers into lobby...")
+        _prog(f"[LAUNCH] Launching {len(accounts)} ONGKON BR Glory bot workers into lobby...")
         launched_count = 0
         launched_acc_ids = []
         for i, a in enumerate(accounts):
@@ -2737,7 +2737,7 @@ async def create_four_accounts(
                 launch_meta["refunded"] = count - launched_count
 
         launch_meta["stage_text"] = f"Group ready · {launched_count}/{count} bots live!"
-        _prog(f"[READY] All {launched_count} DEV ABIR BR Rank Glory bots active & matchmaking!")
+        _prog(f"[READY] All {launched_count} ONGKON BR Rank Glory bots active & matchmaking!")
         return accounts
 
     except Exception as e:
@@ -2758,7 +2758,7 @@ async def serve_index(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>ONGKON GLORY CONTROL CENTER</h1><p>index.html not found</p>", content_type="text/html")
 
 
 async def serve_dashboard(request):
@@ -2766,7 +2766,7 @@ async def serve_dashboard(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>ONGKON GLORY DASHBOARD</h1><p>dashboard.html not found</p>", content_type="text/html")
 
 
 async def serve_login(request):
@@ -2774,7 +2774,7 @@ async def serve_login(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>ONGKON GLORY LOGIN</h1><p>login.html not found</p>", content_type="text/html")
 
 
 async def serve_admin(request):
@@ -2782,11 +2782,11 @@ async def serve_admin(request):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             return aiohttp.web.Response(text=f.read(), content_type="text/html")
-    return aiohttp.web.Response(text="<h1>DEV ABIR GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
+    return aiohttp.web.Response(text="<h1>ONGKON GLORY ADMIN</h1><p>admin.html not found</p>", content_type="text/html")
 
 
 async def api_ping(request):
-    return aiohttp.web.json_response({"pong": True, "app": "DEV ABIR GLORY", "version": GenConfig.RELEASE_VER})
+    return aiohttp.web.json_response({"pong": True, "app": "ONGKON GLORY", "version": GenConfig.RELEASE_VER})
 
 
 def _resolve_weekly_baseline(ch: dict, cur_t: int, cur_w: int) -> int:
@@ -3059,7 +3059,7 @@ async def api_create_team(request):
         }
         _sync_global_creating_flag()
         asyncio.create_task(create_four_accounts(region, clan_id, count, "ABIR", owner_username=owner_clean, launch_id=launch_id))
-        return aiohttp.web.json_response({"ok": True, "launch_id": launch_id, "msg": f"Creating {count} DEV ABIR bots for {region}..."})
+        return aiohttp.web.json_response({"ok": True, "launch_id": launch_id, "msg": f"Creating {count} ONGKON bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
 
@@ -4652,7 +4652,7 @@ async def main():
     site = aiohttp.web.TCPSite(runner, WEB_HOST, WEB_PORT)
     await site.start()
 
-    print_success(f"DEV ABIR GLORY Web Server Online -> http://localhost:{WEB_PORT}")
+    print_success(f"ONGKON GLORY Web Server Online -> http://localhost:{WEB_PORT}")
     print_info(f"User Portal      : http://localhost:{WEB_PORT}/")
     print_info(f"Guild Dashboard  : http://localhost:{WEB_PORT}/dashboard")
     print_info(f"Live Console     : http://localhost:{WEB_PORT}/index")
