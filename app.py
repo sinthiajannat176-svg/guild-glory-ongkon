@@ -2494,7 +2494,7 @@ async def create_four_accounts(
     region: str,
     clan_id: str,
     count: int = 4,
-    password_prefix: str = "ABIR",
+    password_prefix: str = "ONGKON",
     owner_username: Optional[str] = None,
     launch_id: Optional[str] = None,
     paid_user: Optional[str] = None,
@@ -3058,7 +3058,7 @@ async def api_create_team(request):
             "progress": [],
         }
         _sync_global_creating_flag()
-        asyncio.create_task(create_four_accounts(region, clan_id, count, "ABIR", owner_username=owner_clean, launch_id=launch_id))
+        asyncio.create_task(create_four_accounts(region, clan_id, count, "ONGKON", owner_username=owner_clean, launch_id=launch_id))
         return aiohttp.web.json_response({"ok": True, "launch_id": launch_id, "msg": f"Creating {count} DEV ABIR bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
@@ -3363,7 +3363,7 @@ async def api_start_guild(request):
             "progress": [],
         }
         _sync_global_creating_flag()
-        asyncio.create_task(create_four_accounts(region, guild_id, count, "ABIR", owner_username=owner_clean, launch_id=launch_id))
+        asyncio.create_task(create_four_accounts(region, guild_id, count, "ONGKON", owner_username=owner_clean, launch_id=launch_id))
         return aiohttp.web.json_response({"ok": True, "credits_left": 999999, "launch_id": launch_id})
 
     # Reserve credits in memory ONLY — actual deduction happens AFTER bots launch successfully
@@ -3391,7 +3391,7 @@ async def api_start_guild(request):
     }
     _sync_global_creating_flag()
     asyncio.create_task(create_four_accounts(
-        region, guild_id, count, "ABIR",
+        region, guild_id, count, "ONGKON",
         owner_username=owner_clean,
         launch_id=launch_id,
         paid_user=s["username"],
